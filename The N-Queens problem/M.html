@@ -7,27 +7,41 @@
   <link rel="stylesheet" href="M.css">
 </head>
 <body>
-  <div class="container">
+  <main class="container">
 
-    <h1> MOHAN SAI</h1>
-      <h2>  n queens Game </h2>
+    <header>
+      <p class="eyebrow">Mohan Sai presents</p>
+      <h1>N-Queens</h1>
+      <p class="subtitle">Place N queens so that no two can attack each other.</p>
+    </header>
 
-    <div class="borad-details">
-        <div class="board-size">
-            <label for="boardSize">Choose Board Size (N):</label>
-            <input type="number" id="boardSize" min="4" value="4">
-        </div>
-        <div class="start-reset-button">
-            <button id="startGame">Start Game</button>
-        </div>
+    <section class="controls">
+      <label for="boardSize">Board size (N)</label>
+      <div class="size-row">
+        <input type="number" id="boardSize" min="4" max="12" value="8">
+        <button id="startGame" class="btn primary">Start Game</button>
+      </div>
+    </section>
+
+    <section id="hud" class="hud hidden">
+      <div class="stat"><span>Queens</span><strong id="queenCount">0/8</strong></div>
+      <div class="stat"><span>Moves</span><strong id="moveCount">0</strong></div>
+      <div class="stat"><span>Time</span><strong id="timer">00:00</strong></div>
+    </section>
+
+    <div class="board-wrap">
+      <div id="gameBoard"></div>
     </div>
-   
-    <button id="resetGame" class="reset-button" style="display: none;">Reset Game</button>
-    <p id="message"></p>
-    <div id="gameBoard"></div>
-    
-  </div>  
+
+    <p id="message" role="status">Choose a board size and press Start.</p>
+
+    <div id="actions" class="actions hidden">
+      <button id="undo" class="btn">Undo</button>
+      <button id="hint" class="btn">Hint</button>
+      <button id="resetGame" class="btn danger">Reset</button>
+    </div>
+
+  </main>
   <script src="M.js"></script>
 </body>
-
 </html>
